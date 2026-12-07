@@ -393,8 +393,6 @@ main {
 .tab-panel {
   display: grid;
   gap: var(--space-5);
-  max-width: 760px;
-  margin: 0 auto;
 }
 
 .input-card {
@@ -409,7 +407,6 @@ main {
 
 .shift-strip {
   display: flex;
-  width: min(100%, 760px);
   min-height: 46px;
   align-items: center;
   gap: var(--space-2);
@@ -479,14 +476,12 @@ main {
   position: sticky;
   top: 34px;
   z-index: 14;
-  width: min(100%, 760px);
   padding: var(--space-1) 0 var(--space-3);
   margin: 0 auto var(--space-5);
   background: var(--surface);
 }
 
 .identity-gate {
-  width: min(100%, 760px);
   margin: 0 auto var(--space-5);
 }
 

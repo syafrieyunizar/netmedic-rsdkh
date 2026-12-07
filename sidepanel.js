@@ -31,6 +31,7 @@ const SOAP_AI_STAGES = ["Memproses anamnesis", "Menyusun pemeriksaan fisik", "Me
 const PHOTO_AI_STAGES = ["Menganalisis foto klinis", "Menyusun temuan objektif", "Memeriksa deskripsi foto"];
 const KRONOLOGI_AI_STAGES = ["Membaca skenario kejadian", "Menyusun urutan kronologi", "Memeriksa konsistensi kronologi"];
 const UPDATE_LOG = [
+  { version: "2.3.8", date: "7 Desember 2026", changes: ["Form Magic SOAP dan Kronologi, bar pasien, serta strip jaga mengikuti lebar panel."] },
   { version: "2.3.7", date: "20 November 2026", changes: ["VISITE membuka maksimal dua tab secara bertahap dan mencoba ulang pasien yang gagal.", "Tombol Isi Resume membuka formulir resume pasien dari Dashboard Visite.", "Panel Admin ada di Opsi developer dan menyediakan jalan pintas ke Koneksi AI ketika login gagal."] },
   { version: "2.3.6", date: "16 November 2026", changes: ["Token Bersama berkedip merah saat saldo negatif. Rincian menampilkan peringatan Fair Usage Policy dan penjelasan yang dapat dibuka."] },
   { version: "2.3.5", date: "5 November 2026", changes: ["Tombol PIN Dashboard Jaga dan Unpin berwarna kuning. Tombol Daftar Pasien IGD berwarna hijau muda.", "Judul tab eRM tampil sebagai DAFTAR PASIEN IGD atau DAFTAR PASIEN RAWAT INAP sesuai halaman.", "Dashboard Visite memberi nomor urut per dokter dan tombol Konsul CPPT menyalinnya pada baris ruangan.", "Dashboard Visite memiliki tombol PIN, Unpin, dan Daftar Pasien Rawat Inap."] },

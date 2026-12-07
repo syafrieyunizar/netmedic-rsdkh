@@ -75,7 +75,7 @@ Manrope must be bundled locally so the extension works offline and complies with
 2. Product icon and title on the left.
 3. A compact `Token bersama` Rupiah amount plus `Support` and history/settings actions on the right.
 4. Sticky segmented tabs with equal-width labels and a sliding active indicator immediately below the app bar.
-5. Scrollable content canvas with a maximum content width of 760px.
+5. Scrollable content canvas that fills the available panel width, with side padding.
 6. Sticky 40px status bar at the bottom.
 
 `Support` opens a blocking support dialog with the maintainer message, a donation link, a green WhatsApp contact action, and a close action. The same dialog appears automatically on first use and then no more than once every 14 days using a local timestamp. Manual opening must not reset the automatic reminder schedule.

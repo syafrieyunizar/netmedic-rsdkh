@@ -147,7 +147,7 @@ The desktop navigation drawer in the reference must not be rendered inside the S
 
 ### Status
 
-- The header displays only the latest cached `Token bersama` amount. It may be zero or negative and must not imply that generation is blocked.
+- The header displays the latest cached Token bersama amount. The server checks live recorded usage and the access deadline before selecting the key.
 - Loading uses info-container, an animated dot, disabled submit button, and descriptive text.
 - Success uses success-container and a green dot.
 - Error uses error-container and a red dot.
@@ -193,7 +193,7 @@ The desktop navigation drawer in the reference must not be rendered inside the S
 
 - The backend application identifier is always `netmedic-rsdkh`.
 - All generation requests use the shared `knowledge-admin` Edge Function with a seven-day, device-bound user session. Legacy personal keys may remain in local storage after upgrade but are never read for generation.
-- Shared-token aggregation is isolated to `app_id: netmedic-rsdkh`, counts only successful `api_call` logs, and permits a negative balance without blocking AI.
+- Shared-token aggregation is isolated to `app_id: netmedic-rsdkh`, counts only successful `api_call` logs, and routes a negative balance to the passive key. The service rejects provider calls after the inclusive end date or when the required key is missing.
 - The shared endpoint is deployed without JWT gateway verification and performs its own user-session/owner checks. No Supabase anon key, provider key, owner credential, or user password may be hardcoded.
 - The existing shared Edge Function is app-aware and must receive `app_id: netmedic-rsdkh` for config, login, session, generation, validate, save, and reset operations.
 - A failed admin session must clear the local session and return the user to the login state.

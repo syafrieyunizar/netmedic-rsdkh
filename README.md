@@ -100,7 +100,7 @@ Token Bersama menggunakan snapshot global pada pukul 00.00, 03.00, 06.00, dan se
 
 Analisis foto memakai model admin yang mendukung vision melalui action `ai_generate_vision`. Foto menerima format JPG, PNG, atau WebP hingga 8 MB. Tidak ada API key, token sesi, atau password yang di-hardcode di source extension.
 
-Header menampilkan `Token bersama` dalam Rupiah. Nilainya dihitung dari karakter input/output panggilan AI yang berhasil dalam rentang tanggal mulai dan akhir yang diatur admin. Tanggal akhir berlaku inklusif sampai 23.59 WITA. Nilai nol atau negatif tidak menghentikan proses AI.
+Header menampilkan `Token bersama` dalam Rupiah. Nilainya dihitung dari karakter input/output panggilan AI yang berhasil dalam rentang tanggal mulai dan akhir yang diatur admin. Tanggal akhir berlaku sampai akhir hari WITA. Backend memilih API Key Aktif saat saldo Rp0 atau lebih dan API Key Pasif saat saldo negatif, berdasarkan pemakaian yang sudah tercatat pada saat panggilan. Konfigurasi Aktif dan Pasif punya provider, Base URL, API key, dan model masing-masing. Gemini memakai endpoint Google. Saldo negatif tanpa key pasif atau masa tenggang yang berakhir akan memblokir panggilan AI.
 
 ## Backend Admin
 

@@ -191,7 +191,7 @@
 
   <footer class="app-footer">
     <span><span class="footer-dot" aria-hidden="true"></span>Siap digunakan</span>
-    <span id="appVersion">v2.3.8</span>
+    <span id="appVersion">v2.3.11</span>
   </footer>
 
   <dialog id="sharedTokenDialog" class="compact-dialog shared-token-dialog" aria-labelledby="sharedTokenTitle">
@@ -740,13 +740,22 @@
               </nav>
               <section class="owner-admin-section" data-owner-panel="apikey">
                 <div class="settings-group">
-                  <label>Provider admin<select id="ownerProvider"><option value="gemini">Gemini (Google)</option><option value="sumopod">Sumopod</option><option value="aimurah">AImurah</option><option value="semutssh">SemutSSH</option><option value="custom">Provider lain</option></select></label>
+                  <strong>Konfigurasi Aktif</strong>
+                  <p class="field-hint">Dipakai saat saldo Token Bersama Rp0 atau lebih.</p>
+                  <label>Provider Aktif<select id="ownerProvider"><option value="gemini">Gemini (Google)</option><option value="sumopod">Sumopod</option><option value="aimurah">AImurah</option><option value="semutssh">SemutSSH</option><option value="custom">Provider lain</option></select></label>
                   <div id="ownerCustomFields" class="settings-group" hidden>
                     <label>Nama provider<input id="ownerProviderLabel" type="text" autocomplete="off"></label>
-                    <label>Endpoint URL<input id="ownerBaseUrl" type="url" autocomplete="off" spellcheck="false"></label>
                   </div>
-                  <label>API key admin<input id="ownerApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Kosongkan untuk mempertahankan key tersimpan"></label>
-                  <label>Model admin<input id="ownerModel" type="text" value="gemini-2.0-flash" autocomplete="off" spellcheck="false"></label>
+                  <label id="ownerBaseUrlField">Base URL Aktif<input id="ownerBaseUrl" type="url" autocomplete="off" spellcheck="false"></label>
+                  <label>API Key Aktif<input id="ownerApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Kosongkan untuk mempertahankan key tersimpan"></label>
+                  <label>Model Aktif<input id="ownerModel" type="text" value="gemini-2.0-flash" autocomplete="off" spellcheck="false"></label>
+                  <strong>Konfigurasi Pasif</strong>
+                  <p class="field-hint">Dipakai saat saldo Token Bersama negatif.</p>
+                  <label>Provider Pasif<select id="ownerPassiveProvider"><option value="gemini">Gemini (Google)</option><option value="sumopod">Sumopod</option><option value="aimurah">AImurah</option><option value="semutssh">SemutSSH</option><option value="custom">Provider lain</option></select></label>
+                  <label id="ownerPassiveBaseUrlField">Base URL Pasif<input id="ownerPassiveBaseUrl" type="url" autocomplete="off" spellcheck="false"></label>
+                  <label>API Key Pasif<input id="ownerPassiveApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Kosongkan untuk mempertahankan key tersimpan"></label>
+                  <label>Model Pasif<input id="ownerPassiveModel" type="text" autocomplete="off" spellcheck="false"></label>
+                  <p class="field-hint">Validasi menguji konfigurasi sesuai saldo saat ini. Untuk Gemini, Base URL mengikuti endpoint Google.</p>
                   <div class="owner-admin-actions">
                     <button id="resetOwnerConfig" class="button danger" type="button">Reset API admin</button>
                     <button id="validateOwnerConfig" class="button" type="button">Validasi</button>
@@ -794,7 +803,7 @@
                   <label>Harga output per 1 juta karakter<input id="ownerOutputPrice" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal"></label>
                   <label>Total pulsa dalam rupiah<input id="ownerTotalPulse" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal"></label>
                   <label>Tanggal mulai perhitungan<input id="ownerTokenActiveFrom" type="date"><span class="field-hint">Dihitung mulai 00.00 WITA pada tanggal terpilih.</span></label>
-                  <label>Tanggal akhir perhitungan<input id="ownerTokenActiveUntil" type="date"><span class="field-hint">Dihitung sampai 23.59 WITA pada tanggal terpilih.</span></label>
+                  <label>Tanggal akhir perhitungan<input id="ownerTokenActiveUntil" type="date"><span class="field-hint">Berlaku sampai akhir hari WITA pada tanggal terpilih. Setelah itu, panggilan AI diblokir.</span></label>
                   <button id="saveOwnerSharedToken" class="button primary" type="button"><span>Simpan pengaturan</span></button>
                 </div>
                 <dl class="shared-token-metrics" aria-label="Ringkasan penggunaan Token Bersama">

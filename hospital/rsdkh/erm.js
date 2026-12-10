@@ -291,7 +291,7 @@
 
   function isReportPatientName(value) {
     const text = normalize(value);
-    const name = text.replace(/\s*[.,]?\s*(?:(?:By|Bayi)\.?\s+(?:Ny|Ibu)\.?|Tn|Ny|Nn|An|By|Bayi|Sdr)\.?$/i, "").trim();
+    const name = text.replace(/(?:\s+|[.,]\s*)(?:(?:By|Bayi)\.?\s+(?:Ny|Ibu)\.?|Tn|Ny|Nn|An|By|Bayi|Sdr)\.?$/i, "").trim();
     const excluded = /^(?:BPJS\b|JKN\b|PBI\b|NON PBI\b|UMUM\b|PEGAWAI SWASTA\b|INFO REGISTRASI|GAWAT DARURAT|PLAFON|TAGIHAN|ALERGI|WEIGHT|HEIGHT|NON KELAS|I-CARE|LAKI[ -]?LAKI|PEREMPUAN|NAMA PASIEN|NO\.? (?:RM|REKAM MEDIS)|DOKTER|DR\.?\s)/i;
     const titleCase = name.split(/\s+/).every((part) => /^[A-Z][A-Za-z.'-]*$/.test(part));
     return name.length >= 3
@@ -1409,6 +1409,10 @@
       ), false);
       assert.equal(isReportPatientName("SALIMUDDIN"), true);
       assert.equal(isReportPatientName("Naila Rahmah"), true);
+      assert.equal(isReportPatientName("ZQAN"), true);
+      assert.equal(isReportPatientName("ZQAN an."), true);
+      assert.equal(isReportPatientName("ZQ, an."), false);
+      assert.equal(isReportPatientName("PEREMPUAN"), false);
       assert.equal(isReportPatientName("dr. Ratna Rahmayanti"), false);
       assert.equal(isReportPatientName("ARNIYATI. Ny."), true);
       assert.equal(isReportPatientName("NAILA RAHMAH By Ny"), true);
